@@ -4,14 +4,21 @@ my 2026 as an anime-style short film. 9 minutes 56 seconds, 24 fps. this repo ha
 
 **watch it:** <!-- X_POST_LINK --> link coming when it's posted on X
 
-![the desk in january](stills/january.jpg)
+![trial and error](stills/title.jpg)
 
 i'm always drawn. ROKU is my RTX 4060 as a small robot, and he is a 3D puppet in Blender. the papers, blogs, pull requests and numbers in the film are real.
 
+## some shots
+
 | | |
 |---|---|
-| ![ROKU wakes up](stills/roku.jpg) | ![the endless report](stills/race.jpg) |
-| ![the vault](stills/vault.jpg) | ![waiting with a banana](stills/bananas.jpg) |
+| ![3 a.m., ROKU wakes up](stills/3am.jpg)<br>`0:02` 3 a.m., ROKU wakes up | ![the report that never ends](stills/race.jpg)<br>`4:00` the report that never ends |
+| ![a letter comes in under the door](stills/letter.jpg)<br>`4:44` a letter comes in under the door | ![the vault](stills/vault.jpg)<br>`5:00` the vault |
+| ![a lantern called jcat](stills/lantern.jpg)<br>`5:30` a lantern called jcat | ![the titan](stills/titan.jpg)<br>`6:20` the titan |
+| ![ROKU waits with a banana](stills/bananas.jpg)<br>`6:42` ROKU waits with a banana | ![the dreamer and the verifier](stills/dreamer.jpg)<br>`6:50` the dreamer and the verifier |
+| ![a maze inside ROKU's chip](stills/maze.jpg)<br>`7:40` a maze inside ROKU's chip | ![one leap, six bodies](stills/court.jpg)<br>`8:16` one leap, six bodies |
+| ![the 0% page goes on the wall](stills/zero.jpg)<br>`8:27` the 0% page goes on the wall | ![the whole year on one wall](stills/wall.jpg)<br>`8:48` the whole year on one wall |
+| ![the same desk, in the morning](stills/january.jpg)<br>`9:01` the same desk, in the morning | ![error. they laugh](stills/error.jpg)<br>`9:19` error. they laugh |
 
 ## how a shot is made
 
