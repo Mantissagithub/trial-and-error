@@ -2,7 +2,7 @@
 
 my 2026 as an anime-style short film. 9 minutes 56 seconds, 24 fps. this repo has the scripts behind it.
 
-**watch it:** <!-- X_POST_LINK --> link coming when it's posted on X
+**watch it:** [on X](https://x.com/pradheepraop/status/2137572540101075050)
 
 ![trial and error](stills/title.jpg)
 
