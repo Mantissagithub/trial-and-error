@@ -1,0 +1,18 @@
+"""scene 12, the dreamer.  -> s12/acts/<act>_###.png every 2nd frame, s12/hands/<act>.json (left hand, right hand, comb left, comb right)"""
+import os
+__file__ = os.path.abspath(__file__); _q = open(os.path.dirname(os.path.dirname(__file__)) + "/s10/acts.py").read(); exec(_q[:_q.index("\nUP = (")])
+UPH = lambda h, y=-.40, w=.34: dict(hl=(-w, y, h), hr=(w + .06, y, h))
+def offer():  # is it this? please
+    n_ = lambda h, z=0, pit=-12, o=1.4, q=1., e=(.04, .08), roll=0: P_(z, q=q, r=(roll, pit, 40), o=o, e=e, **UPH(h), **FT); return 36, {0: P_(-.12, q=.94, r=(0, 10, 44), o=.7, e=(.02, -.02), hl=(-.30, -.90, -.20), hr=(.36, -.90, -.20), **FT), 7: n_(.98, .10, -14, 1.7, 1.05), 11: n_(.90, 0, -12), **{f: n_(.92 + .02 * (-1) ** (f // 4), roll=2 * (-1) ** (f // 4)) for f in range(16, 37, 4)}}, rec("offer")
+def nope():  # no. ok. again
+    n_ = lambda o, pit, z, h, e=(.03, .0), q=1., yaw=40, roll=0: P_(z, q=q, r=(roll, pit, yaw), o=o, e=e, hl=(-.58, -.36, h), hr=(.62, -.36, h), **FT); return 32, {0: P_(0, r=(0, -12, 40), o=1.5, e=(.04, .08), **UPH(.90), **FT), 3: n_(.1, 14, -.24, .30, q=.88), 7: n_(1.7, -8, .06, -.10, (.04, .07), 1.03), 12: n_(1.4, -4, 0, -.40, (.04, .06)), 18: n_(.25, 18, -.16, -.70, (0, -.04), .95, roll=4), 25: n_(.22, 18, -.16, -.70, (0, -.04), .95, roll=4), 29: n_(.45, 4, .06, -.30, q=1.03, yaw=44), 32: n_(.50, 8, 0, -.30, yaw=44)}, rec("nope")
+def gulp():  # one word. a big one
+    n_ = lambda o, pit, e, z=0, q=1., yaw=30, h=-.28: P_(z, q=q, r=(0, pit, yaw), o=o, e=e, hl=(-.40, -.90, h), hr=(.46, -.90, h), **FT); return 40, {0: n_(1.2, 8, (0, -.05)), 10: n_(1.3, 8, (.02, -.05)), 14: n_(1.8, -10, (.04, .08), .10, 1.05), 22: n_(1.7, -12, (.04, .09)), 27: n_(1.6, 8, (0, -.05), -.04), 34: n_(1.6, 0, (0, .02), 0, yaw=4), 40: n_(1.6, 0, (0, .02), 0, yaw=4)}, rec("gulp")
+def tada():  # dust off. as ordered
+    d_ = lambda s: P_(.02 * s, r=(0, 4, 26), o=.45, e=(.02, .0), hl=(-.10, -.92, -.24 + .10 * s), hr=(.14, -.92, -.24 - .10 * s), an=.1, **FT); t_ = lambda z, q=1., pit=-9, h=.05: P_(z, q=q, r=(0, pit, 20), o=.40, e=(.0, .05), hl=(-.96, -.36, h), hr=(1.02, -.36, h), **FT); return 40, {**{f: d_((-1) ** (f // 3)) for f in range(0, 16, 3)}, 18: t_(-.12, .94, 2, -.3), 22: t_(.12, 1.05, -12, .22), 27: t_(0), 34: t_(.02, 1.01), 40: t_(0)}, rec("tada", lambda f: ss_(f, 16, 22))
+def mount():  # all of them. all of these
+    n_ = lambda o, pit, e, yaw=52, z=0, q=1., h=-.40, roll=0: P_(z, q=q, r=(roll, pit, yaw), o=o, e=e, hl=(-.58, -.36, h), hr=(.62, -.36, h), **FT); return 60, {0: n_(1.3, 0, (.05, .02)), 6: n_(1.5, 2, (.05, .0)), 18: n_(1.8, -16, (.05, .09), z=.04), 26: n_(1.8, -16, (.05, .09)), 32: n_(1.5, 0, (0, .02), 4), 40: n_(1.4, 0, (0, .02), 4), 43: n_(.10, 2, (0, .0), 4), 45: n_(1.3, 0, (0, .02), 4), 52: n_(.30, 16, (0, -.03), 10, -.16, .94, -.72, 4), 60: n_(.28, 17, (0, -.03), 10, -.17, .94, -.74, 4)}, rec("mount")
+def sly():  # it says sorted. it does not say ... oh
+    n_ = lambda o, e, pit=0, yaw=30, z=0, q=1., s=0: P_(z, q=q, r=(0, pit, yaw), o=o, e=e, hl=(-.16, -.90, -.34 + .07 * s), hr=(.20, -.90, -.34 - .07 * s), **FT); return 48, {0: n_(1.2, (-.03, -.08), 14), 6: n_(1.2, (.05, -.08), 14), 8: n_(1.2, (-.03, -.09), 15), 14: n_(1.2, (.05, -.09), 15), 18: n_(1.8, (.02, .05), -8, z=.10, q=1.04), 24: n_(1.7, (.02, .05), -6), 28: n_(.24, (0, .0), 0, 6), 34: n_(.24, (.07, .0), 0, 40, s=1), 37: n_(.24, (.07, .0), 0, 42, s=-1), 40: n_(.24, (.07, .0), 0, 42, s=1), 43: n_(.24, (0, .0), 0, 8, s=-1), 48: n_(.24, (0, .0), 0, 8, s=1)}, rec("sly")
+ALL = dict(sly=sly, offer=offer, nope=nope, gulp=gulp, tada=tada, mount=mount)
+_v = _u[_u.index('only = os.environ.get("ONLY")'):]; exec(_v)

@@ -1,0 +1,27 @@
+"""the car on his wall. three wings, two of them do not stay.  blender -b -P car/drive.py -- from to  -> car/out/d_###.png + _id + .json"""
+import os, sys, random, json; HERE = os.path.dirname(os.path.abspath(__file__)); exec(open(HERE + "/model.py").read().split('if __name__ == "__main__":')[0].replace("os.path.abspath(__file__)", "HERE + '/x'")); from bpy_extras.object_utils import world_to_camera_view as wcv
+mesh_ = lambda n, v, f, m, parent=CAR, part=None: mesh(n, v, f, m, parent, part, smooth=False)
+ROAD = bpy.data.objects.new("road", None); col.objects.link(ROAD); R = random.Random(4); GROUND = toon.toon("wall", (62, 60, 84)); PAP = toon.toon("paper", (214, 204, 184)); LINE = toon.toon("ln", (120, 112, 108)); THR = toon.toon("thread", (186, 240, 60), glow=True); SHA = toon.toon("sha", (24, 23, 34), glow=True)
+TX = [toon.toon(f"p{k}", tex=f"{HERE}/p{k}.png") for k in range(10)]; PIN_ = toon.toon("pin", (190, 40, 40))
+def road():
+    mesh_("ground", [(-60, -26, 0), (120, -26, 0), (120, 60, 0), (-60, 60, 0)], [(0, 1, 2, 3)], GROUND, None, part=250); q = 0; last = {}
+    for i in range(150):
+        lane = (-3.35, 3.3, 6.2, 9.0, 12.4)[i % 5]; x, y, a = -16 + 4.3 * (i // 5) + (i % 5) * .9 + R.uniform(-.5, .5), lane + R.uniform(-.35, .35), math.radians(47) + R.uniform(-.16, .16); w, h = 1.5, .965; c, s = math.cos(a), math.sin(a); rot = lambda u, v, z: (x + u * c - v * s, y + u * s + v * c, z); up = R.choice((0, 0, .10, .26))
+        G_ = [(u / 4 * 2 - 1, v / 3 * 2 - 1) for v in range(4) for u in range(5)]; k = R.choice([t for t in range(10) if t != last.get(i % 5)]); last[i % 5] = k; o = mesh_(f"pg{i}", [rot(u * w, v * h, .015 + up * max(0, u) ** 2 * max(0, -v + .4)) for u, v in G_], [(5 * v + u, 5 * v + u + 1, 5 * v + u + 6, 5 * v + u + 5) for v in range(3) for u in range(4)], TX[k], ROAD); o.pass_index = 130 + i % 110
+        uv = o.data.uv_layers.new(); [setattr(uv.data[l], "uv", ((G_[o.data.loops[l].vertex_index][0] + 1) / 2, (G_[o.data.loops[l].vertex_index][1] + 1) / 2)) for l in range(len(o.data.loops))]
+        mesh_("pin", [rot(.07 * math.cos(t), h * .8 + .07 * math.sin(t), .07) for t in [2 * math.pi * j / 12 for j in range(12)]], [tuple(range(12))], PIN_, ROAD, part=248)
+    n = 600; pts = [(-30 + i * .25, -1.42 + .10 * math.sin(i * .17), .05) for i in range(n)]; mesh_("thread", [(x, y + d, z) for x, y, z in pts for d in (-.075, .075)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n - 1)], THR, ROAD, part=251)
+    KEY.rotation_euler = (math.radians(47), 0, math.radians(24)); KEY.data.energy = 3.5; bar = lambda x0, y0, x1, y1, w: (lambda d: mesh_("bar", [(x0 - d.y * w, y0 + d.x * w, 9), (x1 - d.y * w, y1 + d.x * w, 9), (x1 + d.y * w, y1 - d.x * w, 9), (x0 + d.y * w, y0 - d.x * w, 9)], [(0, 1, 2, 3)], DARK, ROAD, part=249))((Vector((x1, y1)) - Vector((x0, y0))).normalized())
+    for i in range(34):  # the window grill, between the sun and the wall. only its shadow is ever seen
+        x = -24 + 4.2 * i; o = [bar(x, -30, x, 50, .13)] + ([bar(x - .1, y + 1.5, x + 1.5, y, .11) for y in range(-27, 45, 9)] + [bar(x + 1.4, y, x - .1, y - 1.5, .11) for y in range(-27, 45, 9)] + [bar(x + .1, y + 1.5, x - 1.5, y, .11) for y in range(-27, 45, 9)] + [bar(x - 1.4, y, x + .1, y - 1.5, .11) for y in range(-27, 45, 9)] if i % 2 else []); [setattr(k, "visible_camera", False) for k in o]
+    for y in range(-26, 46, 9): bar(-40, y - 3.4, 120, y - 3.4, .13).visible_camera = False
+
+road(); KEY.rotation_euler = (math.radians(50), 0, math.radians(20)); KEY.data.energy = 3.4; A = sys.argv[sys.argv.index("--") + 1:]
+ez = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1., max(0., t))); N = 104; F1, F2, F3 = 13, 33, 44
+V = lambda f: .16 + .16 * ez(f / 8.) - .17 * (ez((f - F1) / 4.) - ez((f - F1 - 8) / 6.)) + .10 * ez((f - 24) / 6.) - .24 * (ez((f - F2) / 4.) - ez((f - F3) / 5.)) + .66 * ez((f - F3 - 1) / 20.); D = [0.]; [D.append(D[-1] + V(f)) for f in range(N)]
+for f in range(int(A[0]), int(A[1])):
+    w = 0 if f < 24 else 1 if f < F3 - 1 else 2; off = max(0, (f - F1) / 12.) if w == 0 else max(0, (f - F2) / 12.) if w == 1 else 0; acc = V(f + 1) - V(f); j = lambda k: .009 * math.sin(D[f] * (3.1 + k) + k * 2) * min(1, V(f) * 3)
+    lift = .13 * math.exp(-((f - F1 - 3) / 3.) ** 2) + .11 * math.exp(-((f - F2 - 3) / 3.) ** 2); land = math.exp(-max(0, f - F3) / 3.) * math.sin((f - F3) * 1.5) * .05 if f >= F3 else 0; ROAD.location = (-D[f], 0, 0); wide_ = 1.5 if (F1 <= f < F1 + 10 or F2 <= f < F2 + 10) else 1.; blink = .12 if f in (6, 7, 29, 30, 60, 61) else 1.
+    pose(D[f], .09 * math.sin(f * .13) * (f > F3), .012 + j(0) - land * .4, -.5 * acc - lift * .8 + land, .012 * math.sin(f * .21), .028 * math.sin(f * .13), w, off, [j(k) for k in range(4)], (wide_ ** .4, blink * wide_), -1.4 * acc); u = ez((f - F3) / 32.); s = ez(f / 44.); y_ = 1. if f < 1 else 1.
+    toon.look((6.7 - .7 * s - 2.6 * u, -4.5 - .4 * s - 1.7 * u, 1.05 + .10 * s - .42 * u), (.62 - .42 * u, .05, .50 + .05 * u), 40 - 1. * u); bpy.context.view_layer.update(); px = lambda v: (lambda q: [q.x * 1920, (1 - q.y) * 1080])(wcv(sc, sc.camera, Vector(v)))
+    json.dump(dict(v=V(f), wing=w, ground=[[c, px((*c, 0))] for c in ((1, -3), (3, -1), (2, 3), (-3, 3))], wheels=[[[c, px(a.parent.matrix_world @ Vector((c[0], math.copysign(.15, a.parent.location.y), c[1])))] for c in ((-.3, -.3), (.3, -.3), (.3, .3), (-.3, .3))] + [r] for (p_, a, r, st, x, y) in WHEEL if y < 0]), open(f"{HERE}/out/d_{f:03d}.json", "w")); toon.render(f"{HERE}/out/d_{f:03d}")

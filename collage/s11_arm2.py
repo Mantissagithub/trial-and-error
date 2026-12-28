@@ -1,0 +1,7 @@
+"""the raised arm at 6:24, as strong as the other one.  python3 s11_arm2.py"""
+from concurrent.futures import ThreadPoolExecutor
+import gen
+O = gen.ROOT + "/s11_titan/"
+T = """EDIT OF IMAGE 1, a finished anime picture. Keep everything exactly as it is, in the same place and the same size: the face, the laugh, the glasses, the hair, the hand at his head with its fingers and thumb, the elbow point on the desk, the lamp, the laptop, the desk, the sweater, the other arm, the ink lines, the flat cel colours, the light, the black background.
+CHANGE ONLY THE FOREARM OF HIS RAISED ARM (the one that goes from the elbow on the desk up to his head): it is far too thin. He has STRONG, MUSCULAR FOREARMS. Make it clearly thicker, exactly as thick and as muscular as his other forearm that lies on the desk in the same picture: a full, rounded muscle belly in the half next to the elbow, about one and a half times as wide as now, then tapering naturally to a solid wrist that fits the hand. Same length as now, still one straight bone line from elbow to wrist, with a few clean ink shadow shapes on the muscle like on the other forearm. The olive sleeve above the elbow stays pushed up and is a little fuller around the strong arm. Exactly four fingers and one thumb. The arm does not touch the laptop. No text."""
+with ThreadPoolExecutor(2) as ex: print(list(ex.map(lambda k: gen.call([O + "laugh_arm_b.png", O + "laugh_old_arm.png"][:1], T, O + f"laugh_arm_{k}.png"), "cd")))

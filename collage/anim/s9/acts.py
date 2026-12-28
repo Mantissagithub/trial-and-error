@@ -1,0 +1,51 @@
+"""scene 9, the vault. roku against a very strict door.  -> s9/acts/<act>_###.png every 2nd frame, s9/hands/<act>.json. faces right, scene.py flips"""
+import json, os, sys
+S9 = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(S9); __file__ = TOP + "/s6/acts.py"
+_w = open(__file__).read(); _w = _w[:_w.index("\nALL = dict(")]; exec(_w); S5 = S9
+from bpy_extras.object_utils import world_to_camera_view as wcv
+HN = {}
+def rec(name, bl=lambda f: 0):
+    def go(f):
+        blush(bl(f)); HN[f] = [[round(q.x * 2048, 1), round((1 - q.y) * 1152, 1)] for q in (wcv(sc, co, hand(s, None)) for s in "lr")]; json.dump(HN, open(f"{S9}/hands/{name}.json", "w"))
+    HN.clear(); return go
+FT = dict(fl=(-.20, .22), fr=(.24, -.20)); L0 = (-.56, -.40, -.45)
+def b_(o=1., hr=(.60, -.45, -.40), hl=L0, z=0, pit=0, roll=0, yaw=44, q=1., e=(.03, .02), **k): return P_(z, q=q, r=(roll, pit, yaw), o=o, e=e, hl=hl, hr=hr, **{**FT, **k})
+W1 = lambda j, o=.8, z=0: b_(o, (.42, -1.02, .22 + .09 * (-1) ** j), pit=3, z=z, an=.25)
+HIPS = dict(hl=(-.60, -.16, -.36), hr=(.64, -.16, -.36), pl=(-1, 0, .3), pr=(1, 0, .3)); LS = (-.30, -.98, -.02)  # LS: the sheet is in the left hand
+def back():  # looks up, and up, and up
+    k_ = lambda pit, z=0, roll=0: P_(z, r=(roll, pit, 166), o=1., hl=(-.56, -.30, -.50), hr=(.60, -.30, -.50), fl=(-.26, 0), fr=(.26, 0)); return 48, {0: k_(4), 14: k_(4, .02), 26: k_(-10), 36: k_(-13, .03, 2), 48: k_(-13)}, rec("back")
+def scribble(): return 24, {f: b_(.75, (.30 + .10 * (-1) ** (f // 3), -1.0, .06 + .06 * (-1) ** (f // 6)), LS, .015 * (-1) ** (f // 6), 8, yaw=40, an=.2, e=(.0, -.03)) for f in range(0, 25, 3)}, rec("scribble")
+def feed():  # in with it. then very innocent
+    return 24, {0: b_(.8, (.30, -.90, .0), LS, yaw=44), 4: b_(.8, (.44, -.70, .06), (-.30, -.70, .06), -.05, -4, yaw=50, q=.97), 8: b_(.8, (.36, -1.08, .10), (-.22, -1.08, .10), .02, 14, yaw=54), 13: b_(1., (.36, -1.0, .06), (-.22, -1.0, .06), 0, 6, yaw=52), 18: P_(.02, r=(0, -6, 30), o=1.1, e=(.03, .05), hl=(-.30, -.60, -.48), hr=(.30, -.62, -.48), **FT), 24: P_(0, r=(0, -6, 30), o=1.1, e=(.03, .05), hl=(-.30, -.60, -.48), hr=(.30, -.62, -.48), **FT)}, rec("feed")
+def spat():  # gets it back, in the face
+    o_ = lambda o, z, pit, h, q=1., roll=0, **k: b_(o, (.92, -.10, h), (-.86, -.10, h), z, pit, roll, 40, q, **k); return 40, {0: b_(1.1, yaw=40), 2: o_(1.8, .16, -30, .6, 1.08), 5: o_(.1, .10, -38, .7, 1.05, 6), 9: o_(.1, -.18, -10, -.1, .90), 13: o_(.1, 0, 0, -.40, 1., -8), 16: o_(.1, 0, 0, -.40, 1., 8), 19: o_(.1, 0, 0, -.40, 1., -6), 24: b_(.42, (.60, -.30, -.60), (-.56, -.30, -.60), 0, 2, yaw=6), 40: b_(.40, (.60, -.30, -.60), (-.56, -.30, -.60), 0, 2, yaw=6)}, rec("spat")
+def party():  # easy
+    d_ = lambda s, z: P_(z, q=1.05 if z > 0 else .94, r=(9 * s, -6, 14 + 16 * s), hl=(-.86, -.3, .78 if s > 0 else .20), hr=(.92, -.3, .20 if s > 0 else .78), o=.4, e=(0, .04), fl=(-.40, 0), fr=(.42, 0), flz=.25 + max(0, z) + .16 * (s > 0), frz=.25 + max(0, z) + .16 * (s < 0)); return 24, {f: d_((-1) ** (f // 6), .26 if f % 6 == 3 else -.10) for f in range(0, 25, 3)}, rec("party", lambda f: 1.)
+def oops():  # what is that scale doing. looks down. looks at us
+    F_ = lambda o, yaw, e, pit=0, z=0, h=.30: P_(z, r=(0, pit, yaw), o=o, e=e, hl=(-.80, -.35, h), hr=(.86, -.35, h), fl=(-.34, 0), fr=(.36, 0)); return 54, {0: F_(.5, 10, (0, .04), h=.7), 5: F_(1.2, -46, (-.05, .05), -6, h=.5), 14: F_(1.5, -46, (-.05, .06), -8, h=.35), 20: F_(1.7, -46, (-.05, .06), -8, .05, .30), 25: F_(1.4, 4, (0, -.09), 18, 0, .0), 32: F_(1.6, 4, (0, -.09), 20, 0, -.1), 37: F_(1.7, 2, (0, .02), 0, 0, .0), 46: F_(1.7, 2, (0, .02), 0, 0, .0), 49: F_(1.9, 2, (0, .06), -4, .10, 1.0), 54: F_(1.9, 2, (0, .07), -6, .14, 1.05)}, rec("oops")
+def climb():  # comes back out of the hole. hands stay on the edge
+    h_ = lambda o, z, yaw=-6, pit=6, e=(0, .02): P_(z, r=(0, pit, yaw), o=o, e=e, hl=(-.86, -1.0, 2.10), hr=(.86, -1.0, 2.10), w=("hl", "hr"), fl=(-.22, 0), fr=(.24, 0)); return 36, {0: h_(.5, -.45), 10: h_(.35, -.15), 16: h_(.30, -.12), 22: h_(1.3, -.05, 44, -4, (.04, .05)), 36: h_(1.2, -.05, 46, -6, (.04, .06))}, rec("climb")
+def hope():  # does not breathe
+    n_ = lambda o, z=0, e=(.03, .05), s=0: P_(z, q=.97 + .02 * s, r=(0, -7, 34), o=o, e=e, hl=(-.10, -.88, -.10 + .02 * s), hr=(.12, -.88, -.10 - .02 * s), an=-.2, **FT); return 48, {**{f: n_(1.2, 0, s=(-1) ** (f // 4)) for f in range(0, 29, 4)}, 32: n_(1.7, .04), 48: n_(1.8, .05)}, rec("hope")
+def carry(): return 12, walk(12, 6, 58, .50, .40, .14, lambda a: ((-.44, -.36, .86), (.50, -.36, .86)), o=.9, e=(.03, .02)), rec("carry")
+def tapper():  # how long is this going to take
+    t_ = lambda u: P_(0, r=(0, -2, 40), o=.50, e=(.05, .02), hl=(.22, -.72, -.36), hr=(-.16, -.76, -.28), fl=(-.24, .05), fr=(.30, -.10), flz=.25, frz=.25 + .20 * u, fp=0, an=.5); return 12, {f: t_(f // 3 % 2) for f in range(0, 13, 3)}, rec("tapper")
+def snooze():  # with the tablet still on his head. then: huh, am i the last one
+    s_ = lambda o, pit, z, e=(-.02, -.05), yaw=30: P_(z, r=(5, pit, yaw), o=o, e=e, hl=(-.56, -.30, -.62), hr=(.60, -.30, -.62), fl=(-.32, .04), fr=(.34, -.04)); K_ = {f: s_(.08, 16 + 5 * (f // 8 % 2), -.10 - .03 * (f // 8 % 2)) for f in range(0, 41, 8)}; K_.update({43: s_(1.7, -8, .14, (.02, .03)), 47: s_(1.6, 0, 0, (.05, .02), 50), 53: s_(1.6, -2, 0, (-.05, .02), -40), 60: s_(1.7, -2, .03, (.05, .03), 54)}); return 60, K_, rec("snooze")
+def reader():  # one line of json. it is a long line
+    n_ = lambda o, x=0, y=.02, pit=0, roll=0, z=0, q=1., yaw=36, h=-.45: P_(z, q=q, r=(roll, pit, yaw), o=o, e=(x, y), hl=(-.56, -.36, h), hr=(.60, -.36, h), **FT)
+    K_ = {0: n_(1.2, .0, .06), 5: n_(1.2, .07, .06), 7: n_(1.2, -.02, .05), 12: n_(1.1, .07, .05), 14: n_(1.1, -.02, .04), 19: n_(1., .07, .04), 21: n_(1., -.02, .03), 27: n_(.8, .06, .02, 4), 32: n_(.4, .02, -.02, 12, -3, -.05), 37: n_(.10, 0, -.05, 24, -7, -.14, .95), 40: n_(1.6, 0, .05, -8, 3, .10, 1.05), 45: n_(1.1, .07, .04), 48: n_(1., -.02, .02), 54: n_(.6, .05, 0, 8), 59: n_(.10, 0, -.05, 26, 8, -.18, .93, h=-.66), 63: n_(1.3, 0, .04, -4, -4, .04), 68: n_(.7, .05, .02, 6), 73: n_(.3, 0, -.03, 18, 5, -.12), 78: n_(.08, 0, -.05, 32, 12, -.24, .92, h=-.74), 84: n_(.06, 0, -.05, 34, 13, -.26, .92, h=-.76), 96: n_(.06, 0, -.05, 34, 12, -.24, .93, h=-.76)}; return 96, K_, rec("reader")
+def light():  # somebody brings a lamp. oh. oh, this one can be read
+    n_ = lambda o, pit, z=0, yaw=36, e=(.02, .04), h=-.45, q=1.: P_(z, q=q, r=(0, pit, yaw), o=o, e=e, hl=(-.56, -.36, h), hr=(.60, -.36, h), **FT); K_ = {0: n_(.06, 34, -.24, h=-.76, q=.93), 14: n_(.06, 34, -.24, h=-.76, q=.93), 20: n_(.5, 16, -.08, h=-.6), 24: n_(1.6, -8, .08, h=-.2, q=1.04), 34: n_(1.4, -8, .02, h=-.3), 40: n_(1.3, -4, 0, e=(.07, .05)), 44: n_(1.3, -4, 0, e=(-.02, .04)), 48: n_(1.3, -4, 0, e=(.07, .03)), 52: P_(-.12, q=.93, r=(0, 0, 24), o=1., hl=(-.80, -.35, .3), hr=(.86, -.35, .3), **FT)}
+    for j, f in enumerate((56, 60, 64, 68)): K_[f] = P_(.30 if j % 2 == 0 else -.10, q=1.06 if j % 2 == 0 else .94, r=(0, -8, 20), o=.5, e=(0, .04), hl=(-.86, -.3, .80), hr=(.92, -.3, .80), fl=(-.34, 0), fr=(.36, 0), flz=.55 if j % 2 == 0 else .25, frz=.55 if j % 2 == 0 else .25)
+    K_[72] = P_(0, r=(0, -8, 24), o=.8, e=(.03, .06), **HIPS, **FT); return 72, K_, rec("light", lambda f: 1. if f > 52 else 0)
+def tug():  # it is stuck. it is not stuck
+    G2 = dict(hl=(-.34, -1.02, -.10), hr=(.36, -1.02, -.10)); return 60, {0: b_(.9, pit=2, **G2), 5: b_(.5, pit=8, yaw=50, an=.5, **G2), 9: b_(.35, pit=-16, z=-.12, yaw=50, an=.7, q=.95, **G2), 12: b_(.35, pit=-22, z=-.16, yaw=50, an=.8, q=.94, **G2), 14: b_(1.8, (.90, -.40, .30), (-.84, -.40, .30), .12, -20, yaw=44, q=1.05), 18: b_(1.8, (.90, -.40, .10), (-.84, -.40, .10), -.06, -6, yaw=44, q=.95), 26: b_(1.6, (.70, -.45, -.20), (-.62, -.45, -.20), e=(.02, -.07), pit=12, yaw=40), 36: b_(1.5, (.70, -.45, -.20), (-.62, -.45, -.20), e=(-.05, -.07), pit=14, yaw=10), 46: b_(1.6, (.70, -.45, -.10), (-.62, -.45, -.10), e=(.05, .02), pit=0, yaw=36), 60: b_(1.3, (.42, -.92, .0), (-.34, -.92, .0), e=(.04, -.03), pit=8, yaw=40)}, rec("tug")
+def patted():  # two warm hands' worth of nothing to do
+    n_ = lambda o, pit, z, e=(0, -.05), q=.93, yaw=36, roll=0, h=-.76: P_(z, q=q, r=(roll, pit, yaw), o=o, e=e, hl=(-.56, -.36, h), hr=(.60, -.36, h), **FT); K_ = {0: n_(.06, 30, -.24), 30: n_(.06, 30, -.24), 33: n_(.06, 33, -.33, q=.88), 37: n_(.08, 29, -.23), 43: n_(.10, 29, -.23), 46: n_(.10, 32, -.32, q=.88), 50: n_(.45, 22, -.20, q=.95), 56: n_(1.2, -4, -.08, (.03, .06), .99, h=-.5), 64: n_(1.2, -9, -.05, (.03, .08), 1., h=-.45), 72: n_(.5, -9, -.05, (.03, .08), 1., roll=5, h=-.45), 84: n_(.45, -9, -.05, (.03, .08), 1., roll=5, h=-.45)}; return 84, K_, rec("patted", lambda f: ss_(f, 56, 66))
+ss_ = lambda f, a, b: max(0., min(1., (f - a) / (b - a)))
+def holder():  # so heavy. so bright. it is his now
+    G2 = lambda h, y=-.92: dict(hl=(-.10, y, h - .12), hr=(.14, y, h - .12)); K_ = {0: b_(1.3, pit=-6, e=(0, -.04), **G2(-0.35)), 8: b_(1.4, pit=4, z=-.10, e=(0, -.05), q=.96, **G2(-0.37)), 16: b_(1.2, pit=-4, e=(.03, .02), **G2(-0.25)), 24: b_(1.6, pit=-8, z=.05, e=(.05, .05), q=1.03, **G2(-0.19)), 34: b_(1.4, pit=-6, e=(.06, .06), **G2(-0.20)), 40: b_(1.3, pit=-5, e=(-.02, .05), **G2(-0.20)), 46: b_(1.3, pit=-4, e=(.06, .03), **G2(-0.20)), 52: b_(1.3, pit=-3, e=(-.02, .02), **G2(-0.20)), 58: b_(1.3, pit=-2, e=(.06, .0), **G2(-0.20)), 66: b_(1., pit=-6, yaw=-20, e=(-.04, .07), **G2(-0.23)), 72: b_(.45, pit=-8, yaw=-24, e=(-.04, .08), z=.10, **G2(-0.21)), 76: b_(.45, pit=-6, yaw=-24, e=(-.04, .08), z=-.05, **G2(-0.24)), 84: b_(.5, pit=-6, yaw=-22, e=(-.04, .08), **G2(-0.23))}; return 84, K_, rec("holder", lambda f: ss_(f, 64, 70))
+def lamprun(): return 12, walk(12, 8, 58, .56, .44, .16, lambda a: ((-.10, -.92, -.20 + .04 * a), (.14, -.92, -.20 + .04 * a)), o=.5, e=(.03, .04)), rec("lamprun", lambda f: 1.)
+ALL = dict(tug=tug, patted=patted, holder=holder, lamprun=lamprun, back=back, scribble=scribble, feed=feed, spat=spat, party=party, oops=oops, climb=climb, hope=hope, carry=carry, tapper=tapper, snooze=snooze, reader=reader, light=light)
+_v = _u[_u.index('only = os.environ.get("ONLY")'):]; exec(_v)

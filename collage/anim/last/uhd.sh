@@ -1,0 +1,3 @@
+#!/bin/bash
+# the 4k version: twice the size, clean lines, 10 bit so the dark stays smooth.  last/uhd.sh out.mp4 [-ss a -t b]
+o=$1; shift; exec ffmpeg -hide_banner -nostdin -v error -stats_period 20 -y "$@" -threads 6 -i trial_and_error_2026.mp4 -map 0:v -vf "scale=3840:2160:flags=lanczos+accurate_rnd:in_color_matrix=bt709:out_color_matrix=bt709,format=p010le,unsharp=5:5:0.45:5:5:0" -c:v hevc_nvenc -preset p7 -tune hq -profile:v main10 -rc vbr -cq 20 -b:v 0 -maxrate 40M -bufsize 80M -spatial-aq 1 -temporal-aq 1 -rc-lookahead 32 -bf 3 -g 48 -tag:v hvc1 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -metadata title="trial and error" -movflags +faststart "$o"

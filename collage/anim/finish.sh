@@ -1,0 +1,11 @@
+#!/bin/bash
+# what is left for this cut, one job after the other, with the time each one took
+cd "$(dirname "$0")"; F=/tmp/film; s=$(date +%s); lap() { n=$(date +%s); echo "[$((n - s)) s] $1"; s=$n; }
+./regrade.sh ${@:-6}; lap "look and video of ${@:-6}"
+[ -n "$NOMIX" ] || { ./job.sh python3 mix/sfx.py | tail -1; ./job.sh python3 mix/music.py | tail -1; ./job.sh python3 mix/letter.py > /dev/null || { echo "SOUND FAILED: letter"; exit 1; }; ./job.sh python3 mix/vault.py > /dev/null || { echo "SOUND FAILED: vault"; exit 1; }; ./job.sh python3 mix/shape.py > /dev/null || { echo "SOUND FAILED: shape"; exit 1; }; ./job.sh python3 mix/titan.py > /dev/null || { echo "SOUND FAILED: titan"; exit 1; }; ./job.sh python3 mix/dreamer.py > /dev/null || { echo "SOUND FAILED: dreamer"; exit 1; }; ./job.sh python3 mix/court.py > /dev/null || { echo "SOUND FAILED: court"; exit 1; }; ./job.sh python3 mix/sunrise.py > /dev/null || { echo "SOUND FAILED: sunrise"; exit 1; }; ./job.sh python3 mix/mix.py | tail -1 | cut -c1-160; ./job.sh python3 mix/bridges.py > /dev/null || { echo "SOUND FAILED: bridges"; exit 1; }; ./job.sh python3 mix/join.py | tail -1 | cut -c1-200; lap mix; }
+./job.sh python3 tr/cut.py || exit 1; n=0; for x in $(sed "s/file .\(.*\)./\1/" out/film_list.txt); do n=$((n + $(ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 out/$x))); done; w=$(ffprobe -v error -show_entries format=duration -of csv=p=0 mix/film.wav); python3 -c "import sys; d=$n/24-$w; print('picture',$n/24,'sound',$w); sys.exit(abs(d)>.05)" || { echo "PICTURE AND SOUND DO NOT MATCH, checks stopped"; exit 1; }
+./job.sh ./mux.sh; lap join
+ffprobe -v error -count_packets -show_entries stream=codec_type,nb_read_packets,duration -of csv film_so_far.mp4
+./job.sh ffmpeg -nostdin -hide_banner -i film_so_far.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E "I:|Peak"
+./job.sh ffmpeg -nostdin -y -loglevel error -ss ${FROM:-21.5} -t ${LONG:-26} -i film_so_far.mp4 -vf scale=960:-2 -c:v libx264 -preset veryfast -threads 4 -c:a aac review/part.mp4
+./job.sh ffmpeg -nostdin -y -loglevel error -i review/part.mp4 -vf "fps=1,scale=480:-1,tile=6x9" -frames:v 1 $F/chk.jpg; lap checks; df -h / | tail -1

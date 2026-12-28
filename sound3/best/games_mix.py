@@ -1,0 +1,3 @@
+"""the sounds of the game library, over the credits.  python3 best/games_mix.py <in.wav> <out.wav> [gain]"""
+import sys, numpy as np, soundfile as sf
+SR = 48000; o = sf.read(sys.argv[1], dtype="float32")[0]; a = int(13332 / 24 * SR); x = np.load("best/games.npy")[10 * SR:] * float(sys.argv[3] if len(sys.argv) > 3 else 2.); n = min(len(x), len(o) - a); r = lambda q: round(float(20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9)), 1); w = slice(11 * SR, 20 * SR); print("sounds", r(x[w]), "credits there", r(o[a:][w])); o[a:a + n] += x[:n]; print("peak", round(float(abs(o[a:a + n]).max()), 3)); sf.write(sys.argv[2], o, SR, subtype="PCM_16")
